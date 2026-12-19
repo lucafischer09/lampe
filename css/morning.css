@@ -1,0 +1,65 @@
+/* Lampe – Morgenkarte & Parkplatz (scoped) */
+#morning{position:fixed;z-index:60;left:0;right:0;bottom:calc(var(--kbh,0px) + 8px);display:flex;justify-content:center;pointer-events:none;
+  padding:0 max(14px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+#morning .m-card{pointer-events:auto;width:min(100%,440px);max-height:70vh;overflow:auto;background:var(--glass);
+  -webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);border:1px solid var(--line);border-radius:22px;
+  padding:22px 22px 14px;color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 80px rgba(var(--light),.06);
+  opacity:0;transform:translateY(18px) scale(.985);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+#morning.is-in .m-card{opacity:1;transform:none}
+#morning.is-complete .m-card{box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 90px rgba(var(--light),.16)}
+#morning h2{font:400 19px/1.35 "Courier Prime","Courier New",monospace;color:var(--ui-strong);letter-spacing:.02em}
+#morning h2 span{display:block;font-size:14px;color:var(--ui);margin-top:4px}
+#morning .m-body{margin-top:14px}
+#morning ul{list-style:none}
+#morning .m-item{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:flex-start;width:100%;padding:10px 4px;cursor:pointer;
+  border-radius:10px;font:15px/1.45 "Courier Prime","Courier New",monospace;color:var(--ink);transition:color .3s,opacity .3s}
+#morning .m-item:focus-visible{outline:1px solid rgba(var(--light),.6);outline-offset:2px}
+#morning .m-box{flex:none;width:20px;height:20px;margin-top:1px;border:1px solid var(--ui);border-radius:6px;display:grid;place-items:center;
+  transition:background .3s,border-color .3s,transform .3s}
+#morning .m-box svg{width:14px;height:14px;fill:none;stroke:var(--bg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:16;stroke-dashoffset:16;transition:stroke-dashoffset .35s ease .05s}
+#morning .is-done .m-box{background:rgb(var(--hot));border-color:rgb(var(--hot))}
+#morning .is-done .m-box svg{stroke-dashoffset:0}
+#morning .is-done .m-text{color:var(--ui);text-decoration:line-through;text-decoration-color:var(--line);opacity:.7}
+#morning .pop .m-box{animation:m-pop .45s ease}
+@keyframes m-pop{40%{transform:scale(1.18)}100%{transform:none}}
+#morning .m-sub{margin:16px 0 6px;font:500 11px/1 -apple-system,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ui)}
+#morning .m-steps li{padding:6px 4px;font:14px/1.45 "Courier Prime",monospace}
+#morning .m-topic{display:block;color:var(--ui)}
+#morning .m-step{color:var(--ink)}
+#morning .m-empty{font:15px/1.5 "Courier Prime",monospace;color:var(--ui)}
+#morning .m-done{min-height:0;font:15px "Courier Prime",monospace;color:rgb(var(--hot));text-align:center}
+#morning .m-done:not(:empty){margin-top:10px}
+#morning .m-actions{display:flex;justify-content:flex-end;margin-top:10px}
+#morning button.m-later,#parking button{font:13px/1 -apple-system,system-ui,sans-serif;color:var(--ui);background:transparent;
+  border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:40px;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+#morning button.m-later:hover,#parking button:hover{color:var(--ui-strong);border-color:rgba(var(--light),.35)}
+#morning button:focus-visible,#parking button:focus-visible{outline:1px solid rgba(var(--light),.7);outline-offset:2px}
+
+#parking{position:fixed;inset:0;z-index:70}
+#parking .p-scrim{position:absolute;inset:0;background:rgba(0,0,0,.4);opacity:0;transition:opacity .4s ease}
+#parking .p-panel{position:absolute;top:0;right:0;bottom:0;width:100%;display:flex;flex-direction:column;background:var(--glass);
+  -webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);border-left:1px solid var(--line);color:var(--ink);
+  padding:calc(16px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(18px,env(safe-area-inset-left));
+  transform:translateX(100%);transition:transform .5s cubic-bezier(.2,.8,.2,1);-webkit-user-select:text;user-select:text}
+#parking.is-in .p-scrim{opacity:1}
+#parking.is-in .p-panel{transform:none}
+#parking header{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--line)}
+#parking h2{font:400 21px "Courier Prime",monospace;letter-spacing:.02em;color:var(--ui-strong)}
+#parking button.p-close{width:40px;padding:0;font-size:22px;line-height:1}
+#parking .p-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 0 24px}
+#parking .p-group h3{position:sticky;top:0;padding:16px 0 8px;font:500 11px/1 -apple-system,system-ui,sans-serif;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ui);background:linear-gradient(var(--glass) 70%,transparent)}
+#parking ul{list-style:none}
+#parking .p-item{padding:12px 0 14px;border-bottom:1px solid var(--line);transition:opacity .25s ease,transform .25s ease}
+#parking .p-item.is-leaving{opacity:0;transform:translateX(16px)}
+#parking .p-text{font:15px/1.55 "Courier Prime","Courier New",monospace;white-space:pre-wrap;word-break:break-word}
+#parking .p-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#parking .p-acts button{padding:8px 13px;min-height:36px;font-size:12px}
+#parking .p-empty{margin-top:28px;font:15px/1.6 "Courier Prime",monospace;color:var(--ui)}
+@media (min-width:640px){#parking .p-panel{width:min(420px,92vw);padding-left:24px;padding-right:max(24px,env(safe-area-inset-right))}
+  #morning{justify-content:flex-start;left:max(24px,env(safe-area-inset-left));right:auto;bottom:24px;padding:0}}
+@media (prefers-reduced-motion:reduce){
+  #morning .m-card,#parking .p-panel,#parking .p-scrim,#parking .p-item{transition:opacity .2s ease!important;transform:none!important}
+  #morning .pop .m-box{animation:none}
+  #morning .m-box svg{transition:none}}

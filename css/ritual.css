@@ -1,0 +1,86 @@
+/* Lampe – Abendritual (alles unter #ritual) */
+#ritual{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;color:var(--ink);
+  background:var(--bg,#080c14);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;
+  -webkit-user-select:text;user-select:text;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#ritual.is-open{opacity:1;visibility:visible;transition:opacity .5s ease}
+#ritual .r-glow{position:absolute;inset:0;pointer-events:none;transition:opacity 4s ease;
+  background:radial-gradient(ellipse 70vmax 50vmax at 50% 108%,rgba(var(--light),.16),transparent 70%),
+             radial-gradient(ellipse 30vmax 22vmax at 50% 100%,rgba(var(--hot),.10),transparent 70%);
+  animation:r-breathe 8s ease-in-out infinite}
+#ritual.is-dim .r-glow{opacity:0}
+#ritual .r-dark{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 4s ease 1s}
+#ritual.is-dim .r-dark{opacity:.55}
+@keyframes r-breathe{50%{opacity:.82}}
+
+#ritual .r-top{position:relative;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;min-height:56px}
+#ritual .r-dots{display:flex;gap:8px}
+#ritual .r-dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .4s,box-shadow .4s}
+#ritual .r-dots i.on{background:rgba(var(--hot),.9);box-shadow:0 0 8px rgba(var(--light),.7)}
+#ritual .r-dots i.done{background:rgba(var(--light),.5)}
+
+#ritual button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#ritual :focus-visible{outline:1px solid rgba(var(--hot),.7);outline-offset:3px;border-radius:6px}
+#ritual .r-x{width:40px;height:40px;border-radius:50%;color:var(--ui);font-size:22px;line-height:1}
+#ritual .r-x:hover{color:var(--ui-strong)}
+
+#ritual .r-stage{position:relative;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex}
+#ritual .r-step{margin:auto;width:100%;max-width:620px;padding:6vh 24px 4vh;animation:r-in .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes r-in{from{opacity:0;transform:translateY(12px)}}
+#ritual .r-kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ui);margin-bottom:18px}
+#ritual h2{font:400 clamp(26px,6.4vw,38px)/1.2 "Courier Prime",ui-monospace,monospace;color:var(--ui-strong);
+  margin-bottom:14px;text-shadow:0 0 24px rgba(var(--light),.25);outline:none}
+#ritual .r-hint{color:var(--ui);margin-bottom:28px;max-width:46ch}
+#ritual .r-type,#ritual textarea,#ritual input[type=text]{font:17px/1.6 "Courier Prime",ui-monospace,monospace;color:var(--ink);caret-color:rgb(var(--caret,255,246,224))}
+#ritual textarea{width:100%;min-height:34vh;resize:none;background:transparent;border:0;border-left:1px solid var(--line);padding:4px 0 4px 16px;outline:none}
+#ritual textarea:focus{border-left-color:rgba(var(--light),.6)}
+#ritual input[type=text]{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0;outline:none;border-radius:0}
+#ritual input[type=text]:focus{border-bottom-color:rgba(var(--light),.6)}
+#ritual ::placeholder{color:var(--ui);opacity:.6}
+
+/* Kopf-Last */
+#ritual .r-load{display:flex;justify-content:space-between;max-width:360px;margin:34px 0 10px}
+#ritual .r-load button{width:52px;height:52px;border-radius:50%;display:grid;place-items:center}
+#ritual .r-load button span{display:block;border-radius:50%;background:rgba(var(--light),.25);transition:all .35s ease}
+#ritual .r-load button[aria-checked=true] span{background:rgba(var(--hot),.95);box-shadow:0 0 18px rgba(var(--light),.9),0 0 42px rgba(var(--light),.4)}
+#ritual .r-load-lbl{display:flex;justify-content:space-between;max-width:360px;font-size:12px;color:var(--ui)}
+
+/* Listen */
+#ritual .r-list{list-style:none;margin:6px 0 18px}
+#ritual .r-list li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);animation:r-in .4s ease both}
+#ritual .r-list .r-txt{flex:1;font:17px/1.5 "Courier Prime",ui-monospace,monospace;word-break:break-word}
+#ritual .r-list .r-txt::before{content:"– ";color:rgba(var(--light),.7)}
+#ritual .r-list .r-step-in{display:block;margin-top:4px;font-size:15px!important;padding:6px 0!important;color:var(--ui-strong)}
+#ritual .r-del{width:32px;height:32px;flex:none;color:var(--ui);border-radius:50%;font-size:18px}
+#ritual .r-del:hover{color:var(--ui-strong);background:var(--line)}
+#ritual .r-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+#ritual .r-chips p{width:100%;font-size:12px;color:var(--ui);letter-spacing:.06em}
+#ritual .r-chip{padding:7px 13px;border:1px solid var(--line);border-radius:99px;font-size:14px;color:var(--ui-strong);background:var(--glass)}
+#ritual .r-chip:hover{border-color:rgba(var(--light),.5)}
+
+/* Startwahl */
+#ritual .r-choices{display:grid;gap:12px;margin:30px 0 34px}
+#ritual .r-choice{text-align:left;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:var(--glass);transition:border-color .3s,box-shadow .3s}
+#ritual .r-choice:hover{border-color:rgba(var(--light),.45);box-shadow:0 0 30px rgba(var(--light),.12)}
+#ritual .r-choice b{display:block;font:400 21px "Courier Prime",ui-monospace,monospace;color:var(--ui-strong)}
+#ritual .r-choice small{color:var(--ui)}
+#ritual .r-note{font-size:12px;color:var(--ui);max-width:42ch}
+
+/* Abschluss */
+#ritual .r-sum{display:flex;gap:26px;flex-wrap:wrap;margin:22px 0 30px}
+#ritual .r-sum div{font-size:12px;color:var(--ui)}
+#ritual .r-sum b{display:block;font:400 30px "Courier Prime",ui-monospace,monospace;color:var(--ui-strong)}
+#ritual .r-tip{font-size:13px;color:var(--ui);border-left:1px solid var(--line);padding-left:14px;margin:26px 0;max-width:44ch}
+
+/* Navigation */
+#ritual .r-nav{position:relative;display:flex;align-items:center;gap:10px;padding:12px 18px 18px}
+#ritual .r-nav .r-sp{flex:1}
+#ritual .r-btn{padding:12px 18px;border-radius:99px;color:var(--ui)}
+#ritual .r-btn:hover{color:var(--ui-strong)}
+#ritual .r-btn.primary{color:var(--bg,#000);background:rgba(var(--hot),.92);box-shadow:0 0 24px rgba(var(--light),.35);padding:12px 24px}
+#ritual .r-btn[hidden]{display:none}
+
+@media (min-width:768px){#ritual .r-step{padding-top:10vh}}
+@media (prefers-reduced-motion:reduce){
+  #ritual,#ritual *{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
